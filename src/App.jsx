@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header/Header'
-import Brand from './components/Brand/Brand'
+import Footer from './components/Footer/Footer'
 import Viewer from './components/Dialogs/Viewer'
 import Library from './components/Dialogs/Library'
 import './components/Dialogs/Dialogs.css'
@@ -53,15 +53,7 @@ export default function App() {
           <Catalog key={page + sport} page={page} sport={sport} bookmarks={bookmarks} open={open} />
         ) : <Home bookmarks={bookmarks} open={open} />}
       </main>
-      <footer>
-        <div className="wrap">
-          <Brand />
-          <a href="#kanallar">Kanallar</a>
-          <a href="#oyunlar">Oyunlar</a>
-          <a href="#videolar">Videolar</a>
-          <span>© {new Date().getFullYear()} SPS</span>
-        </div>
-      </footer>
+      <Footer />
       {panel && (typeof panel === 'string'
         ? <Library key={panel} panel={panel} recent={recent} clear={() => setRecent([])} close={close} open={open} />
         : <Viewer item={panel} bookmarks={bookmarks} close={close} />)}

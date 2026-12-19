@@ -98,11 +98,6 @@ select { cursor: pointer; }
 .filters button[aria-pressed=true] { background: var(--lime); color: #12150e; border-color: var(--lime); }
 .empty { padding: 48px 18px; text-align: center; color: var(--muted); border: 1px solid var(--edge); border-radius: 16px; }
 .empty p + a { margin-top: 12px; }
-footer { border-top: 1px solid #202126; }
-footer .wrap { display: flex; align-items: center; gap: 30px; padding-block: 30px; color: var(--muted); font-size: 14px; }
-footer .brand { width: 72px; }
-footer span { margin-left: auto; }
-footer a:hover { color: var(--lime); }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: .1; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @supports (animation-timeline: view()) {
@@ -128,8 +123,6 @@ footer a:hover { color: var(--lime); }
   .card-caption p { font-size: 12px; }
   .filters { gap: 8px; }
   .filters button, select { font-size: 13px; padding: 9px 13px; }
-  footer .wrap { flex-wrap: wrap; gap: 15px; font-size: 13px; }
-  footer span { flex-basis: 100%; }
 }
 @media (max-width: 460px) {
   :root { --gutter: 14px; --spacing: 10px; }
