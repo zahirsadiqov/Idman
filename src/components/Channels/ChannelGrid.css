@@ -1,0 +1,52 @@
+.channel-grid, .sport-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 27px var(--spacing); }
+.channel-card {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%; aspect-ratio: 1.8; border-radius: 15px;
+  overflow: hidden; border: 1px solid #ffffff15; background: #14161b;
+}
+.channel-card::before {
+  position: absolute; content: ''; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 53% 112%, color-mix(in srgb, var(--tint) 36%, transparent), transparent 77%),
+    linear-gradient(120deg, #ffffff04, #ffffff00 50%, #0001);
+  transition: opacity .25s;
+}
+.channel-logo {
+  width: 72%; height: 68%; display: flex; align-items: center; justify-content: center;
+  transition: transform .3s, opacity .25s;
+}
+.channel-logo img { min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+.channel-logo b { font: italic 400 clamp(20px, 2vw, 35px) Anton, sans-serif; text-transform: uppercase; white-space: nowrap; }
+.logo-cbc { height: 78%; }
+.logo-trt-star { flex-direction: column; height: 48%; }
+.logo-trt-star img { height: 54%; }
+.logo-trt-star strong { font-size: 11px; letter-spacing: .24em; margin-left: auto; }
+.logo-fifa strong { font-size: 32px; }
+.logo-olympic img { filter: brightness(1.5); }
+.logo-fbtv img { width: auto; border-radius: 7px; }
+.channel-hover, .thumbnail span {
+  display: grid; place-items: center;
+  position: absolute; width: 44px; height: 44px; background: var(--lime); border-radius: 50%; color: #090a0c;
+  box-shadow: 0 4px 24px #0004;
+  opacity: 0; transform: scale(.83); transition: opacity .24s, transform .25s;
+}
+.channel-card:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: #bdff3499; }
+.channel-card:is(:hover, :focus-visible) .channel-hover,
+.thumbnail:is(:hover, :focus-visible) span { opacity: 1; transform: scale(1); }
+.channel-card:is(:hover, :focus-visible) .channel-logo { opacity: .2; transform: scale(1.08); }
+@media (max-width: 1100px) {
+  .channel-grid:not(.compact) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .channel-card { aspect-ratio: 1.6; border-radius: 12px; }
+}
+@media (max-width: 900px) {
+  .channel-grid, .sport-grid, .channel-grid:not(.compact) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compact, .sport-grid { row-gap: var(--spacing); }
+  .channel-card { aspect-ratio: 1.95; }
+  .logo-cbc { width: 37% !important; }
+}
+@media (max-width: 600px) {
+  .channel-grid:not(.compact) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .channel-card { aspect-ratio: 1.7; }
+  .compact .channel-card { aspect-ratio: 1.48; border-radius: 11px; }
+  .compact .logo-cbc { width: 53% !important; }
+}

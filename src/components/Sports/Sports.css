@@ -1,0 +1,27 @@
+.sport-card {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 15px;
+  aspect-ratio: 1.23; display: flex; align-items: flex-end; justify-content: space-between;
+  padding: clamp(13px, 1.2vw, 22px); background: var(--surface);
+}
+.sport-art {
+  position: absolute; z-index: -2; inset: -1px -1px auto;
+  aspect-ratio: 1; background-size: 300% 200%; background-image: url('/images/sports.webp');
+  transform-origin: 50% 30%; transition: transform .48s cubic-bezier(.2,.58,.2,1);
+}
+.sport-card::after {
+  position: absolute; inset: 0; z-index: -1; content: ''; border-radius: inherit;
+  background: linear-gradient(0deg, #04060cf2, #080a1230 39%, transparent 63%);
+  box-shadow: inset 0 0 0 1px #ffffff17;
+}
+.sport-card strong { font-size: clamp(18px, 1.55vw, 27px); line-height: 1; letter-spacing: -.04em; font-weight: 850; }
+.sport-card svg { opacity: 0; color: var(--lime); transform: translate(-5px, 5px); }
+.sport-card:hover .sport-art { transform: scale(1.07); }
+.sport-card:hover svg { opacity: 1; transform: translate(0); }
+@media (max-width: 1100px) {
+  .sport-card { padding: 12px; border-radius: 12px; }
+  .sport-card svg { display: none; }
+}
+@media (max-width: 550px) {
+  .sport-card { padding: 10px; aspect-ratio: 1; }
+  .sport-card strong { font-size: clamp(14px, 3.6vw, 18px); }
+}
